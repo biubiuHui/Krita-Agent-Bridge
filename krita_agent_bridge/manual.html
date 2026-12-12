@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Krita Agent Bridge 1.1.0</title>
+</head>
+<body>
+<h1>Krita Agent Bridge 1.1.0</h1>
+<p><a href="#zh">简体中文</a></p>
+<p>Draw and edit in Krita from a local Python client or an agent. Normal drawing needs no AI service. Tested on Windows with Krita 5.3.4. Other platforms are unverified.</p>
+<p><strong>Trust only programs running under your own account.</strong> When enabled, the plugin accepts commands from any program with write access to its state folder. These commands can read artwork, change the open document and save files. Keep the folder private. On Windows it defaults to <code>%LOCALAPPDATA%\KritaAgentBridge</code>.</p>
+<h2>Connect</h2>
+<ol>
+<li>Save your work. Enable Krita Agent Bridge under Settings → Configure Krita → Python Plugin Manager and restart Krita.</li>
+<li>Open Tools → Scripts → Krita Agent Bridge to see the session ID. Close that dialog before sending requests.</li>
+<li>Extract the companion Skill ZIP. From its <code>krita-agent-bridge</code> folder, use an external Python interpreter (3.11 recommended) to run the commands below. No agent is required.</li>
+</ol>
+<pre>python scripts/client.py status
+python scripts/client.py list_documents
+python scripts/client.py describe</pre>
+<p>Check for <code>"ok": true</code>. If more than one instance is running, append <code>--session SESSION_UUID</code> with the ID read from Krita. To use Codex, place the whole <code>krita-agent-bridge</code> folder under <code>~/.agents/skills/</code> and start a new chat.</p>
+<h2>Edit and save</h2>
+<p>Start with a copy. Ask the agent to list open documents and layers, duplicate a paint layer and preview a change. Native brushes and tools need the target canvas active. For an editable outline, use a layer-style stroke. Drawing a textured outline with the Skill's helper requires Pillow in the external Python environment.</p>
+<p>Save a layered version with <code>save_copy</code> or export a PNG with <code>export_png</code>. Give each a new absolute path. Automated previews may be removed seven days after a clean shutdown. Optional AI inpainting requires a configured Krita AI Diffusion installation and local ComfyUI. Live generation remains unverified end to end.</p>
+<p>If a command times out, retry only that command with the same parameters, <code>--id</code> and <code>--session</code>. Inspect the canvas before repeating an edit. The bridge retains up to 32 edits per document within a shared history budget of about 128 MB. Closing a document ends its bridge history.</p>
+<p>To disconnect, stop clients, disable the plugin in Python Plugin Manager and restart Krita. To uninstall, close Krita and remove only <code>pykrita/krita_agent_bridge.desktop</code> and <code>pykrita/krita_agent_bridge/</code> from its resource folder. Remove the optional Skill separately.</p>
+<hr>
+<div lang="zh-CN">
+<h1 id="zh">Krita Agent Bridge 使用说明</h1>
+<p>通过本机 Python 客户端或智能体操作 Krita，普通绘画无需 AI。已在 Windows 和 Krita 5.3.4 上测试，其他平台尚待验证。</p>
+<p><strong>请只允许可信程序使用本机账户。</strong>插件启用后，能写入状态目录的程序都可以读取、修改画稿和保存文件。请勿共享该目录。Windows 默认位置为 <code>%LOCALAPPDATA%\KritaAgentBridge</code>。</p>
+<h2>连接</h2>
+<ol>
+<li>保存画稿，在「设置 → 配置 Krita → Python 插件管理器」中启用 Krita Agent Bridge，然后重启 Krita。</li>
+<li>在「工具 → 脚本 → Krita Agent Bridge」中查看会话编号。发送请求前先关闭对话框。</li>
+<li>解压配套 Skill ZIP，进入其中的 <code>krita-agent-bridge</code> 目录，用外部 Python（推荐 3.11）执行以下命令。无需安装智能体。</li>
+</ol>
+<pre>python scripts/client.py status
+python scripts/client.py list_documents
+python scripts/client.py describe</pre>
+<p>返回 <code>"ok": true</code> 代表成功。若有多个实例，在命令末尾加上 <code>--session SESSION_UUID</code>，用实际的会话编号替换 <code>SESSION_UUID</code>。使用 Codex 时，将完整的 <code>krita-agent-bridge</code> 文件夹放入 <code>~/.agents/skills/</code>，在新对话中请 <code>$krita-agent-bridge</code> 列出画稿和图层。</p>
+<h2>编辑与保存</h2>
+<p>建议先用副本练习。例如「复制线稿层，用橡皮擦去副本左上角的笔迹，给我看局部对比」。原生笔刷、吸管、油漆桶、渐变和魔棒需要先激活目标画布。可从透明度建立选区、羽化和局部变换，也可保留渐变填充层、滤镜层和滤镜蒙版，方便后续调整。</p>
+<p>需要轮廓随内容变化时，请使用原生 FX 描边。在图层的 Fx 图标上双击即可继续调整。需要指定笔刷的质感时，配套 Skill 可在独立绘画层上描摹轮廓，外部 Python 需安装 Pillow。可选的 AI 局部重绘需配置 Krita AI Diffusion 和本地 ComfyUI，真实生成尚未完成端到端验证。</p>
+<p>用 <code>save_copy</code> 保留分层 KRA，或用 <code>export_png</code> 导出 PNG。两者均使用新的绝对路径。正常关闭会话 7 天后，自动命名的临时预览可能被清理。</p>
+<p>请求超时后，只重试原命令，并沿用原参数、<code>--id</code> 和 <code>--session</code>。每幅画稿最多保留 32 笔插件编辑，共享约 128 MB 的历史预算。<code>changed=false</code> 不新增编辑。关闭画稿后，对应的插件撤回历史失效。遇到 <code>geometry_uncertain</code> 请先核对画布尺寸、预览和撤回历史。</p>
+<p>停用时先停止客户端，在 Python 插件管理器中禁用插件并重启 Krita。卸载时关闭 Krita，只删除其资源目录中的 <code>pykrita/krita_agent_bridge.desktop</code> 和 <code>pykrita/krita_agent_bridge/</code>。另行移除已安装的 Skill。</p>
+</div>
+<p><a href="https://docs.krita.org/en/user_manual/python_scripting/install_custom_python_plugin.html">Krita plugin installation</a> · <a href="https://github.com/Acly/krita-ai-diffusion">Krita AI Diffusion</a></p>
+<p>GPL-3.0-only</p>
+</body>
+</html>

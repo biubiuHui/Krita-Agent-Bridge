@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Service
+ServiceTypes=Krita/PythonPlugin
+X-KDE-Library=krita_agent_bridge
+X-Python-2-Compatible=false
+X-Krita-Manual=manual.html
+Name=Krita Agent Bridge
+Comment=Draw, inspect layers, and refine artwork from a local agent.
+Comment[zh_CN]=让本机助手读取画布、使用笔刷并局部细化画稿。

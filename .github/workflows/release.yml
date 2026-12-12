@@ -1,0 +1,43 @@
+name: Draft a release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    uses: ./.github/workflows/test.yml
+
+  draft:
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+      - name: Verify the tag and prepare only the current version
+        run: |
+          version=$(python -c 'from build import VERSION; print(VERSION)')
+          test "$GITHUB_REF_NAME" = "v$version"
+          python build.py --release
+          python build.py --release --check
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+      - name: Attach the installers, source and checksums to a draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd dist
+          sha256sum --check "SHA256SUMS-$VERSION.txt"
+          gh release create "$GITHUB_REF_NAME" --draft --verify-tag \
+            --title "Krita Agent Bridge $VERSION" --generate-notes \
+            "Krita-Agent-Bridge-$VERSION.zip" "krita-agent-bridge-skill-$VERSION.zip" \
+            "krita-agent-bridge-source-$VERSION.zip" "SHA256SUMS-$VERSION.txt"

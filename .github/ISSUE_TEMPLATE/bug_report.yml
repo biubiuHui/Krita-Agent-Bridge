@@ -1,0 +1,29 @@
+name: Bug report
+description: Report a reproducible problem with the plugin, client or examples.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For security issues, see SECURITY.md and report privately.
+        Please remove real paths, session IDs, prompts and artwork from public reports.
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Krita version, bridge version, client Python version and any optional integrations
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce in a disposable document
+      description: Include the smallest example or sanitized method and arguments.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual result
+      description: Include any error code and whether the document or output file changed.
+    validations:
+      required: true

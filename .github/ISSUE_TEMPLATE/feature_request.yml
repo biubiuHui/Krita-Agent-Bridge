@@ -1,0 +1,15 @@
+name: Feature request
+description: Describe a drawing or editing workflow you want to improve.
+body:
+  - type: textarea
+    id: use-case
+    attributes:
+      label: What are you trying to do in Krita?
+      description: Describe the desired outcome and the current steps using a non-sensitive example.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: How might this fit an existing method or example?
+      description: Include any constraints on undo, compatibility or file handling.
