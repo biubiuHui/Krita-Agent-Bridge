@@ -12,7 +12,7 @@ The **plugin** runs inside Krita. A separate **client** sends local requests fro
 
 ## 1. Get the files
 
-The 1.1.0 preview includes two packages. These links point to the build outputs in this repository.
+The [1.1.0 release](https://github.com/biubiuHui/Krita-Agent-Bridge/releases/tag/v1.1.0) includes a complete bundle with the examples and both installers. If you already have the source, the two installers are in `dist/`.
 
 - [Krita-Agent-Bridge-1.1.0.zip](../dist/Krita-Agent-Bridge-1.1.0.zip) contains the plugin for Krita's importer.
 - [krita-agent-bridge-skill-1.1.0.zip](../dist/krita-agent-bridge-skill-1.1.0.zip) contains the standalone client, agent instructions and helper scripts.

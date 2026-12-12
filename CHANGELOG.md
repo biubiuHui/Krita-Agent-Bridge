@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.1.0 (preview)
+## 1.1.0 (2026-12-12)
 
 Protocol 1 retains all 43 method names. Windows with Krita 5.3.4 is the native test environment. The optional AI adapter has been tested with simulated candidate results.
 
